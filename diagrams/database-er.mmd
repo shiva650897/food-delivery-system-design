@@ -1,0 +1,19 @@
+erDiagram
+ CUSTOMER ||--o{ CUSTOMER_ADDRESS : has
+ CUSTOMER ||--o{ CART : owns
+ CART ||--o{ CART_ITEM : contains
+ RESTAURANT ||--o{ MENU : publishes
+ MENU ||--o{ MENU_ITEM : contains
+ CUSTOMER ||--o{ ORDER : places
+ RESTAURANT ||--o{ ORDER : receives
+ ORDER ||--|{ ORDER_ITEM : contains
+ ORDER ||--o{ PAYMENT : has
+ ORDER ||--o| RESTAURANT_ORDER : creates
+ RESTAURANT_ORDER ||--o{ FULFILLMENT_ITEM : contains
+ ORDER ||--o| DELIVERY_REQUEST : creates
+ DELIVERY_REQUEST ||--o| DELIVERY_JOB : assigned
+ DRIVER ||--o{ DELIVERY_JOB : performs
+ DELIVERY_JOB ||--o{ DRIVER_EARNING : generates
+ ORDER ||--o{ RESTAURANT_EARNING : generates
+ SETTLEMENT ||--|{ SETTLEMENT_ITEM : contains
+ FINANCIAL_LEDGER_ENTRY ||--o| SETTLEMENT_ITEM : included_in

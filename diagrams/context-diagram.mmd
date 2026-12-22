@@ -1,0 +1,8 @@
+flowchart LR
+ C[Customer] -->|Browse, order, pay, track| P[Food Delivery Platform]
+ R[Restaurant] -->|Menu, availability, fulfillment| P
+ D[Delivery Partner] -->|Availability, location, delivery updates| P
+ O[Platform Operations] -->|Onboarding, support, policy| P
+ P <-->|Payment and refund requests/results| PG[Payment Provider]
+ P <-->|Payout instructions/results| B[Bank / Payout Provider]
+ P -->|Notifications| N[SMS / Push / Email Provider]
