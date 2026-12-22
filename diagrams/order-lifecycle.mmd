@@ -1,0 +1,17 @@
+flowchart TD
+ A[Checkout requested] --> B[Validate cart, address, price, availability]
+ B -->|Invalid| X[Return validation errors]
+ B -->|Valid| C[Create pending order]
+ C --> D[Process payment according to policy]
+ D -->|Failed| E[Payment failed or retry]
+ D -->|Confirmed| F[Send order to restaurant]
+ F -->|Rejected or timeout| G[Cancel order and refund or void]
+ F -->|Accepted| H[Prepare food]
+ H --> I{All items available?}
+ I -->|Yes| J[Mark ready for pickup]
+ I -->|Partial| K[Propose item quantity change]
+ K --> L{Customer approves?}
+ L -->|No| G
+ L -->|Yes| M[Record revised quantities and financial adjustment]
+ M --> J
+ J --> N[Hand over to delivery workflow]

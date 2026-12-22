@@ -1,0 +1,15 @@
+flowchart TD
+ A[Delivery request created] --> B[Find eligible drivers]
+ B -->|No driver| C[Retry, wait, or escalate]
+ C --> B
+ B -->|Candidate found| D[Offer job]
+ D -->|Rejected or timed out| B
+ D -->|Accepted| E[Driver travels to restaurant]
+ E --> F[Confirm pickup]
+ F --> G[Travel to customer]
+ G --> H{Handover successful?}
+ H -->|Yes| I[Record proof of delivery]
+ H -->|No| J[Contact customer, support, or follow policy]
+ J -->|Resolved| I
+ J -->|Unresolved| K[Failed delivery workflow]
+ I --> L[Delivery completed]

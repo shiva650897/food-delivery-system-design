@@ -1,0 +1,28 @@
+flowchart TB
+ Clients[Customer App / Restaurant App / Driver App / Operations UI] --> API[API Gateway / Backend Entry]
+ API --> C[Customer]
+ API --> R[Restaurant and Catalog]
+ API --> DISC[Discovery]
+ API --> CART[Cart]
+ API --> ORD[Order]
+ API --> PAY[Payment]
+ API --> FUL[Restaurant Fulfillment]
+ API --> LOG[Logistics]
+ API --> FIN[Finance and Settlement]
+ ORD --> BUS[(Event Broker)]
+ PAY --> BUS
+ FUL --> BUS
+ LOG --> BUS
+ BUS --> NOTIFY[Notifications]
+ BUS --> ANALYTICS[Analytics]
+ BUS --> SEARCH[Search Indexing]
+ BUS --> FIN
+ C --> DB[(Transactional Database)]
+ R --> DB
+ CART --> DB
+ ORD --> DB
+ PAY --> DB
+ FUL --> DB
+ LOG --> DB
+ FIN --> LEDGER[(Financial Ledger)]
+ DISC --> CACHE[(Cache / Search Read Model)]
